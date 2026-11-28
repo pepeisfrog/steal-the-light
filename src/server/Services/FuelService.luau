@@ -64,7 +64,8 @@ local function onPickUp(player, spawnPart, log)
 
 	player:SetAttribute("CarriedLogs", carried + 1)
 	state.log = nil
-	state.readyAt = os.clock() + FireConfig.LogRespawnSeconds
+	local isDay = CycleService:GetPhase() == "Day" or CycleService:GetPhase() == "Dawn"
+	state.readyAt = os.clock() + (isDay and FireConfig.LogRespawnSeconds or FireConfig.NightLogRespawnSeconds)
 	log:Destroy()
 
 	if GameConfig.Debug then
@@ -86,6 +87,15 @@ local function spawnLog(spawnPart)
 	log.CanCollide = false
 	log.CFrame = CFrame.new(spawnPart.Position.X, groundY + 0.4, spawnPart.Position.Z)
 		* CFrame.Angles(0, math.random() * math.pi * 2, 0)
+	if FireConfig.LogGlowRange > 0 then
+		local glow = Instance.new("PointLight")
+		glow.Range = FireConfig.LogGlowRange
+		glow.Brightness = FireConfig.LogGlowBrightness
+		glow.Color = Color3.fromRGB(255, 180, 110)
+		glow.Shadows = false
+		glow.Parent = log
+	end
+
 	log.Parent = logsFolder
 
 	local prompt = makePrompt(log, "Pick Up", "Fuel Log")
@@ -164,14 +174,28 @@ function FuelService:Start()
 		setupPlayer(player)
 	end
 
-	-- Respawn logs during the day.
+	-- Respawn logs. Every spawn point refills during the day; after dark,
+	-- only a few logs can be out on the map at once.
 	task.spawn(function()
 		while true do
-			if CycleService:GetPhase() == "Day" then
+			local phase = CycleService:GetPhase()
+			if phase then
+				local isDay = phase == "Day" or phase == "Dawn"
+				local logsOut = 0
+				for _, state in spawnStates do
+					if state.log then
+						logsOut += 1
+					end
+				end
+
 				local now = os.clock()
 				for spawnPart, state in spawnStates do
+					if not isDay and logsOut >= FireConfig.NightMaxLogs then
+						break
+					end
 					if not state.log and now >= state.readyAt and spawnPart.Parent then
 						spawnLog(spawnPart)
+						logsOut += 1
 					end
 				end
 			end

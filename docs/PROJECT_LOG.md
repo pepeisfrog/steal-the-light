@@ -66,11 +66,16 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Cycle (Studio test): Day 30s, Dusk 10s, Night 30s, Dawn 5s (`CycleConfig.UseStudioDurations`)
 - Lighting looks for each phase: `CycleConfig.Looks`. Code overrides manual Lighting settings during Play.
 - Fire: max 100 fuel, starts at 60. A full fire lasts 80% of a night. Radius runs from 30 studs (full) down to 6 (almost out).
-- Chest holds 100. 10 fuel per log. Carry limit 5 logs. Logs respawn after 20s, daytime only.
+- Chest holds 100. 10 fuel per log. Carry limit 5 logs. Logs respawn after 20s during the day. At night, at most 2 logs are out at once, respawning every 40s. Logs glow faintly (8-stud range).
+- Night look brightened 2026-11-28 after playtest feedback (too dark to find logs).
 
 ## Studio tips
 
 - Multi-player testing (new Studio UI): Play dropdown > Server & Clients. The player window can take 10-20 seconds to appear. Use Add Player from the server window to add more.
+
+## Fixes from playtesting
+
+- 2026-11-28: FirePit was floating (placed at Y 6). Correct Y is 0.5 on the standard baseplate (top of ground = 0).
 
 ## Known bugs
 
