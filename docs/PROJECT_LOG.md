@@ -21,6 +21,7 @@
 10. **Difficulty is per base, never per server.** Each base counts its own nights (`BaseNight`), starting at 1 when its owner gets it. Fuel drain, monster count and monster strength all scale off that count, so joining a server late never punishes you. Nights never get longer; the shared clock is the same for everyone.
     - Fuel drain: +10% per base night, capped at 2x.
     - Monsters (Phases 3 and 8): each base gets its own wave scaled to its BaseNight. Roaming monsters (Stalkers) scale to the player they're chasing. All difficulty caps out.
+11. **Monsters:** Crawler (swarm, avoids light), Stalker (fast hunter outside light), Mauler (renamed from "Brute": tanky, pushes into dim light, breaks barricades).
     - Fire upgrades (Phase 6): higher tiers hold more fuel and throw a bigger safe zone but burn somewhat faster. Always a net win, so upgrading never feels like a punishment.
 
 ## Studio objects the code expects
