@@ -2,8 +2,8 @@
 
 ## Status
 
-- **Phase 0 (Foundation):** code written, waiting on Studio test
-- **Next:** Phase 1, the day/night cycle
+- **Phase 0 (Foundation):** complete, tested in Studio 2026-11-27
+- **Next:** Phase 1, the day/night cycle (plan proposed, waiting on approval)
 
 ## Design decisions (settled)
 
@@ -55,5 +55,5 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 
 ## Outstanding tasks
 
-- Test Phase 0 in Studio
+
 - Plan Phase 1 (day/night cycle) and get approval
