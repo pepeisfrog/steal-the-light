@@ -18,6 +18,10 @@
 7. **Workflow:** scripts pasted into Studio by hand, with GitHub as the source of truth. Rojo is optional later.
 8. **Style:** Doors-like. Spooky, never gory.
 9. **Fire feeding:** automatic. The fire pulls from its chest whenever it has room, so the chest acts as the fire's backup tank.
+10. **Difficulty is per base, never per server.** Each base counts its own nights (`BaseNight`), starting at 1 when its owner gets it. Fuel drain, monster count and monster strength all scale off that count, so joining a server late never punishes you. Nights never get longer; the shared clock is the same for everyone.
+    - Fuel drain: +10% per base night, capped at 2x.
+    - Monsters (Phases 3 and 8): each base gets its own wave scaled to its BaseNight. Roaming monsters (Stalkers) scale to the player they're chasing. All difficulty caps out.
+    - Fire upgrades (Phase 6): higher tiers hold more fuel and throw a bigger safe zone but burn somewhat faster. Always a net win, so upgrading never feels like a punishment.
 
 ## Studio objects the code expects
 
@@ -65,7 +69,7 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Cycle (real): Day 240s, Dusk 30s, Night 180s, Dawn 15s
 - Cycle (Studio test): Day 30s, Dusk 10s, Night 30s, Dawn 5s (`CycleConfig.UseStudioDurations`)
 - Lighting looks for each phase: `CycleConfig.Looks`. Code overrides manual Lighting settings during Play.
-- Fire: max 100 fuel, starts at 60. A full fire lasts 80% of a night. Radius runs from 30 studs (full) down to 6 (almost out).
+- Fire: max 100 fuel, starts at 60. On a base's first night, a full fire lasts 1.5 nights. Burns 10% faster per base night, capped at 2x. Radius runs from 30 studs (full) down to 6 (almost out).
 - Chest holds 100. 10 fuel per log. Carry limit 5 logs. Logs respawn after 20s during the day. At night, at most 2 logs are out at once, respawning every 40s. Logs glow faintly (8-stud range).
 - Night look brightened 2026-11-28 after playtest feedback (too dark to find logs).
 
@@ -86,3 +90,4 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 
 - Test Phase 2 in Studio
 - Phase 5: dropping carried logs on death (currently they're just lost)
+- Phase 4: call `FireService:ResetBaseNight(base)` when a base gets a new owner (for now, BaseNight counts from server start)

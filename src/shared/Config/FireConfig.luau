@@ -9,10 +9,15 @@ local FireConfig = {}
 FireConfig.MaxFuel = 100 -- how much fuel a fire can hold
 FireConfig.StartFuel = 60 -- fuel each fire starts with when the server opens
 
--- How much of a night a completely full fire lasts on its own (0.8 = 80% of the night).
--- Below 1 means players must refuel to survive a whole night.
--- The burn rate is worked out from this, so it scales with the night length.
-FireConfig.FullFireLastsNightFraction = 0.8
+-- How many nights a completely full fire lasts on its own, on a base's FIRST night
+-- (1.5 = one and a half nights). The burn rate is worked out from this,
+-- so it scales with the night length.
+FireConfig.FullFireLastsNightFraction = 1.5
+
+-- Fires burn hungrier the longer a base survives. This counts nights PER BASE
+-- (not per server), so a player who joins late starts at the gentle pace.
+FireConfig.DrainIncreasePerNight = 0.10 -- +10% burn speed for each night the base has survived
+FireConfig.MaxDrainMultiplier = 2.0 -- never burns faster than double the starting speed
 
 -- Light radius = the safe zone (in studs).
 FireConfig.MaxRadius = 30 -- radius when the fire is full

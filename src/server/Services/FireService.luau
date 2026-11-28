@@ -6,8 +6,11 @@
 --   - Fires automatically pull fuel from their chest whenever they have room.
 --   - At 0 fuel the fire goes out and the safe zone disappears.
 --
+-- Difficulty is per base: each base counts its own nights (BaseNight), and fires
+-- burn faster as that count rises. Late joiners start at night 1, not the server's night.
+--
 -- State is shared with every player through attributes:
---   FirePit:   Fuel, MaxFuel, Radius, Lit
+--   FirePit:   Fuel, MaxFuel, Radius, Lit, BaseNight
 --   FuelChest: Fuel, Capacity
 --
 -- Other services use:
@@ -43,8 +46,14 @@ local function radiusFor(fuel)
 	return FireConfig.MinRadius + (FireConfig.MaxRadius - FireConfig.MinRadius) * (fuel / FireConfig.MaxFuel)
 end
 
-local function burnPerSecond()
-	return FireConfig.MaxFuel / (CycleConfig.GetDuration("Night") * FireConfig.FullFireLastsNightFraction)
+-- Burn speed multiplier for a base on its Nth night (1 on its first night).
+local function drainMultiplier(baseNight)
+	return math.min(1 + FireConfig.DrainIncreasePerNight * (baseNight - 1), FireConfig.MaxDrainMultiplier)
+end
+
+local function burnPerSecond(baseNight)
+	local base = FireConfig.MaxFuel / (CycleConfig.GetDuration("Night") * FireConfig.FullFireLastsNightFraction)
+	return base * drainMultiplier(baseNight)
 end
 
 -- Push a fire's numbers out to its visuals and attributes.
@@ -106,7 +115,9 @@ local function setupBase(base)
 		light = light,
 		fuel = FireConfig.StartFuel,
 		chestFuel = 0,
+		baseNight = 1, -- this base's own night count; drives difficulty for its owner
 	}
+	pit:SetAttribute("BaseNight", 1)
 	table.insert(fires, fire)
 	fireByBase[base] = fire
 	refresh(fire)
@@ -114,11 +125,9 @@ end
 
 local function tick(dt)
 	local burning = CycleService ~= nil and CycleService:IsNight()
-	local burnAmount = burnPerSecond() * dt
-
 	for _, fire in fires do
 		if burning and fire.fuel > 0 then
-			fire.fuel = math.max(0, fire.fuel - burnAmount)
+			fire.fuel = math.max(0, fire.fuel - burnPerSecond(fire.baseNight) * dt)
 		end
 
 		-- Automatic refuel from the chest.
@@ -163,6 +172,24 @@ function FireService:Start()
 		end
 	end
 	print(("[Fire] Set up %d fire(s)"):format(#fires))
+
+	-- Each dawn, every base has survived one more night.
+	CycleService:OnPhaseChanged(function(phase)
+		if phase ~= "Dawn" then
+			return
+		end
+		for _, fire in fires do
+			fire.baseNight += 1
+			fire.pit:SetAttribute("BaseNight", fire.baseNight)
+			if GameConfig.Debug then
+				print(("[Fire] %s is now on its night %d (burn speed x%.1f)"):format(
+					fire.base.Name,
+					fire.baseNight,
+					drainMultiplier(fire.baseNight)
+				))
+			end
+		end
+	end)
 
 	Players.PlayerRemoving:Connect(function(player)
 		lastZone[player] = nil
@@ -218,6 +245,21 @@ function FireService:AddFuelToChest(base, amount)
 	fire.chestFuel += added
 	refresh(fire)
 	return added
+end
+
+-- This base's own night count (1 = its first night).
+function FireService:GetBaseNight(base)
+	local fire = fireByBase[base]
+	return fire and fire.baseNight or 1
+end
+
+-- Phase 4 calls this when a base gets a new owner, so they start at the gentle pace.
+function FireService:ResetBaseNight(base)
+	local fire = fireByBase[base]
+	if fire then
+		fire.baseNight = 1
+		fire.pit:SetAttribute("BaseNight", 1)
+	end
 end
 
 function FireService:GetFireFuel(base)
