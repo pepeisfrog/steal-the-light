@@ -42,6 +42,8 @@
 | `src/server/Services/PlayerService.luau` | ModuleScript | ServerScriptService > Server > Services > PlayerService |
 | `src/client/Main.client.luau` | LocalScript | StarterPlayer > StarterPlayerScripts > Client > Main |
 
+Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Connect). Never edit these scripts inside Studio, because Rojo overwrites them.
+
 ## Config values
 
 - `GameConfig.Version` = 0.0.1
@@ -49,7 +51,7 @@
 
 ## Known bugs
 
-None yet.
+- Fixed: Git doesn't store empty folders, so Rojo never created `Client > Controllers`, and client Main waited for it forever. Main now treats a missing Controllers (or Services) folder as empty.
 
 ## Outstanding tasks
 

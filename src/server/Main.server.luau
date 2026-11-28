@@ -17,11 +17,11 @@ local Remotes = require(Shared:WaitForChild("Remotes"))
 -- Remotes must exist before any client script asks for them.
 Remotes.Setup()
 
-local servicesFolder = script.Parent:WaitForChild("Services")
+local servicesFolder = script.Parent:FindFirstChild("Services")
 local services = {}
 
 -- 1. Load every service module.
-for _, module in servicesFolder:GetChildren() do
+for _, module in (servicesFolder and servicesFolder:GetChildren() or {}) do
 	if module:IsA("ModuleScript") then
 		local ok, result = pcall(require, module)
 		if ok then

@@ -12,10 +12,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(Shared:WaitForChild("Config"):WaitForChild("GameConfig"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 
-local controllersFolder = script.Parent:WaitForChild("Controllers")
+-- Git can't store empty folders, so Controllers may not exist until we
+-- add our first controller. Missing just means "no controllers yet".
+local controllersFolder = script.Parent:FindFirstChild("Controllers")
 local controllers = {}
 
-for _, module in controllersFolder:GetChildren() do
+for _, module in (controllersFolder and controllersFolder:GetChildren() or {}) do
 	if module:IsA("ModuleScript") then
 		local ok, result = pcall(require, module)
 		if ok then
