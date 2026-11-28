@@ -5,7 +5,7 @@
 - **Phase 0 (Foundation):** complete, tested in Studio 2026-11-27
 - **Phase 1 (Day/night cycle):** complete, tested in Studio 2026-11-27 (single player, multi-client, late join)
 - **Phase 2 (Fire and fuel):** complete, playtested and tuned 2026-11-28
-- **Phase 3 (Crawler):** code written, waiting on Studio test
+- **Phase 3 (Crawler):** working in Studio 2026-11-28. Fixing crawlers snagging on the fire pit.
 - **Next:** Phase 4, player base assignment
 
 ## Design decisions (settled)
@@ -90,6 +90,7 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 
 ## Fixes from playtesting
 
+- 2026-11-28: Crawlers got stuck on the fire pit block. They now circle a dead fire instead of walking into it, sidestep with a hop when they stop making progress, and don't collide with each other.
 - 2026-11-28: FirePit was floating (placed at Y 6). Correct Y is 0.5 on the standard baseplate (top of ground = 0).
 
 ## Known bugs

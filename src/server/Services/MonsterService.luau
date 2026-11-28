@@ -9,6 +9,7 @@
 -- Monsters live in Workspace > Monsters (created by this script).
 -- The server owns their physics so exploiters can't move them.
 
+local PhysicsService = game:GetService("PhysicsService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
@@ -20,6 +21,9 @@ local MonsterModels = require(MonstersFolder:WaitForChild("MonsterModels"))
 local CrawlerAI = require(MonstersFolder:WaitForChild("CrawlerAI"))
 
 local MonsterService = {}
+
+-- Monsters don't bump into each other, so packs don't jam up.
+local COLLISION_GROUP = "Monsters"
 
 local FireService = nil
 local CycleService = nil
@@ -72,6 +76,11 @@ local function spawnCrawler(base, spawnPart)
 	local offset = Vector3.new(math.random(-6, 6), 0, math.random(-6, 6))
 	local spawnAt = spawnPart.Position + offset + Vector3.new(0, 2, 0)
 	model:PivotTo(CFrame.new(spawnAt))
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CollisionGroup = COLLISION_GROUP
+		end
+	end
 	model:SetAttribute("MonsterType", "Crawler")
 	model:SetAttribute("TargetBase", base.Name)
 	model.Parent = liveFolder
@@ -174,6 +183,11 @@ function MonsterService:Init(services)
 end
 
 function MonsterService:Start()
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup(COLLISION_GROUP)
+	end)
+	PhysicsService:CollisionGroupSetCollidable(COLLISION_GROUP, COLLISION_GROUP, false)
+
 	liveFolder = Instance.new("Folder")
 	liveFolder.Name = "Monsters"
 	liveFolder.Parent = workspace
