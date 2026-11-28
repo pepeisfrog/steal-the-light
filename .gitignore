@@ -9,3 +9,7 @@
 Thumbs.db
 .vscode/
 sourcemap.json
+
+# Rojo program file (each person downloads their own)
+rojo.exe
+rojo
