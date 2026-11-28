@@ -1,0 +1,11 @@
+# Roblox place files live in Roblox's cloud, not in Git
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+sourcemap.json
