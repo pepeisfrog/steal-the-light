@@ -6,8 +6,8 @@
 - **Phase 1 (Day/night cycle):** complete, tested in Studio 2026-11-27 (single player, multi-client, late join)
 - **Phase 2 (Fire and fuel):** complete, playtested and tuned 2026-11-28
 - **Phase 3 (Crawler):** complete, tested 2026-11-28
-- **Phase 3.5 (Sprint and stamina):** code written, waiting on Studio test
-- **Next:** Phase 4, player base assignment
+- **Phase 3.5 (Sprint and stamina):** complete, tested 2026-11-28
+- **Next:** Phase 4, player base assignment (plan proposed)
 
 ## Design decisions (settled)
 
