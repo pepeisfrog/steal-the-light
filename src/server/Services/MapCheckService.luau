@@ -76,6 +76,25 @@ function MapCheckService:Start()
 		end
 	end
 
+	-- Fuel log spawn points
+	local fuelSpawns = workspace:FindFirstChild("FuelSpawns")
+	local fuelSpawnCount = 0
+	if not fuelSpawns then
+		table.insert(problems, "Workspace is missing a Folder named 'FuelSpawns'")
+	else
+		for _, spawnPart in fuelSpawns:GetChildren() do
+			if spawnPart:IsA("BasePart") and spawnPart.Name == "Spawn" then
+				fuelSpawnCount += 1
+				if not spawnPart.Anchored then
+					table.insert(problems, "A FuelSpawns > Spawn part is not Anchored")
+				end
+			end
+		end
+		if fuelSpawnCount == 0 then
+			table.insert(problems, "FuelSpawns has no Parts named 'Spawn'")
+		end
+	end
+
 	-- Fog for the day/night cycle
 	if not game:GetService("Lighting"):FindFirstChildOfClass("Atmosphere") then
 		table.insert(problems, "Lighting is missing an Atmosphere object (needed for fog)")
@@ -87,7 +106,7 @@ function MapCheckService:Start()
 	end
 
 	if #problems == 0 then
-		print(("[MapCheck] Map OK: %d base(s), %d monster spawn(s)"):format(baseCount, spawnCount))
+		print(("[MapCheck] Map OK: %d base(s), %d monster spawn(s), %d fuel spawn(s)"):format(baseCount, spawnCount, fuelSpawnCount))
 	else
 		warn(("[MapCheck] Found %d problem(s) with the map:"):format(#problems))
 		for _, problem in problems do

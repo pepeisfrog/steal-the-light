@@ -4,7 +4,8 @@
 
 - **Phase 0 (Foundation):** complete, tested in Studio 2026-11-27
 - **Phase 1 (Day/night cycle):** complete, tested in Studio 2026-11-27 (single player, multi-client, late join)
-- **Next:** Phase 2, fire and fuel (plan proposed, waiting on approval)
+- **Phase 2 (Fire and fuel):** code written, waiting on Studio test
+- **Next:** Phase 3, first monster (Crawler)
 
 ## Design decisions (settled)
 
@@ -16,6 +17,7 @@
 6. **Saving library:** ProfileStore (free, from the Toolbox).
 7. **Workflow:** scripts pasted into Studio by hand, with GitHub as the source of truth. Rojo is optional later.
 8. **Style:** Doors-like. Spooky, never gory.
+9. **Fire feeding:** automatic. The fire pulls from its chest whenever it has room, so the chest acts as the fire's backup tank.
 
 ## Studio objects the code expects
 
@@ -32,6 +34,8 @@
 | Spawn | Part | Workspace > MonsterSpawns | Anchored, invisible, one or more |
 | Monsters | Folder | ServerStorage | |
 | Atmosphere | Atmosphere | Lighting | Code controls it during Play |
+| FuelSpawns | Folder | Workspace | |
+| Spawn | Part | Workspace > FuelSpawns | Anchored, CanCollide off, invisible. 6 placed at (-60,0.5,40), (0,0.5,-70), (210,0.5,-40), (150,0.5,70), (75,0.5,60), (75,0.5,-60) |
 
 ## Scripts
 
@@ -47,6 +51,10 @@
 | `src/server/Services/CycleService.luau` | ModuleScript | ServerScriptService > Server > Services > CycleService |
 | `src/client/Controllers/LightingController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > LightingController |
 | `src/client/Controllers/HudController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > HudController |
+| `src/shared/Config/FireConfig.luau` | ModuleScript | ReplicatedStorage > Shared > Config > FireConfig |
+| `src/server/Services/FireService.luau` | ModuleScript | ServerScriptService > Server > Services > FireService |
+| `src/server/Services/FuelService.luau` | ModuleScript | ServerScriptService > Server > Services > FuelService |
+| `src/client/Controllers/FireController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > FireController |
 
 Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Connect). Never edit these scripts inside Studio, because Rojo overwrites them.
 
@@ -57,6 +65,8 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Cycle (real): Day 240s, Dusk 30s, Night 180s, Dawn 15s
 - Cycle (Studio test): Day 30s, Dusk 10s, Night 30s, Dawn 5s (`CycleConfig.UseStudioDurations`)
 - Lighting looks for each phase: `CycleConfig.Looks`. Code overrides manual Lighting settings during Play.
+- Fire: max 100 fuel, starts at 60. A full fire lasts 80% of a night. Radius runs from 30 studs (full) down to 6 (almost out).
+- Chest holds 100. 10 fuel per log. Carry limit 5 logs. Logs respawn after 20s, daytime only.
 
 ## Studio tips
 
@@ -69,4 +79,5 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 ## Outstanding tasks
 
 
-- Plan Phase 2 (fire and fuel) and get approval
+- Test Phase 2 in Studio
+- Phase 5: dropping carried logs on death (currently they're just lost)
