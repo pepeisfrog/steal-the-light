@@ -17,14 +17,30 @@ OUT = Path(__file__).resolve().parent.parent / "map"
 # Ground top is Y = 0 on the standard Baseplate (Position 0,-8,0 / Size 16 tall).
 GROUND = 0.0
 
+import math
+
+# 8 bases in a ring around a shared middle area.
+BASE_COUNT = 8
+BASE_RING_RADIUS = 160  # studs from the map center to each base's fire
+MONSTER_RING_RADIUS = 270  # monster spawns sit out in the fog beyond the bases
+MIDDLE_FUEL_RADIUS = 60  # fuel spawns around the shared middle
+
+
+def ring(count, radius, offset_degrees=0.0):
+    points = []
+    for i in range(count):
+        angle = math.radians(offset_degrees + 360.0 * i / count)
+        points.append((round(radius * math.cos(angle), 1), round(radius * math.sin(angle), 1)))
+    return points
+
+
 LAYOUT = {
     # Base name: center (x, z) on the ground
-    "bases": {
-        "Base_1": (0, 0),
-        "Base_2": (150, 0),
-    },
-    "monster_spawns": [(75, 120), (75, -120), (-120, 0), (270, 0)],
-    "fuel_spawns": [(-60, 40), (0, -70), (210, -40), (150, 70), (75, 60), (75, -60)],
+    "bases": {f"Base_{i + 1}": p for i, p in enumerate(ring(BASE_COUNT, BASE_RING_RADIUS))},
+    # One monster spawn out in the fog behind each base
+    "monster_spawns": ring(BASE_COUNT, MONSTER_RING_RADIUS),
+    # Fuel: a ring in the shared middle, plus one between each pair of neighboring bases
+    "fuel_spawns": ring(6, MIDDLE_FUEL_RADIUS, 30) + ring(BASE_COUNT, BASE_RING_RADIUS, 360.0 / BASE_COUNT / 2),
 }
 
 

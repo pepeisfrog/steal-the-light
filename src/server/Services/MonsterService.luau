@@ -2,7 +2,7 @@
 -- Studio location: ServerScriptService > Server > Services > MonsterService
 --
 -- Night waves:
---   - When night starts, every base gets its own wave of Crawlers from the
+--   - When night starts, every occupied base gets its own wave of Crawlers from the
 --     monster spawn points nearest to it. Wave size follows that base's own
 --     night count (per-base difficulty rule).
 --   - At dawn, every monster retreats into the fog and disappears.
@@ -27,6 +27,7 @@ local COLLISION_GROUP = "Monsters"
 
 local FireService = nil
 local CycleService = nil
+local BaseService = nil
 
 local monsters = {} -- list of monster records
 local liveFolder = nil
@@ -109,7 +110,8 @@ local function spawnWaves()
 
 	for _, base in bases:GetChildren() do
 		local pit = base:FindFirstChild("FirePit")
-		if base:IsA("Model") and pit then
+		-- Only bases with an owner in the server get a wave.
+		if base:IsA("Model") and pit and BaseService:IsActive(base) then
 			local baseNight = FireService:GetBaseNight(base)
 			local count = waveSize(baseNight)
 			local spawns = nearestSpawns(pit.Position)
@@ -180,6 +182,7 @@ end
 function MonsterService:Init(services)
 	FireService = services.FireService
 	CycleService = services.CycleService
+	BaseService = services.BaseService
 end
 
 function MonsterService:Start()

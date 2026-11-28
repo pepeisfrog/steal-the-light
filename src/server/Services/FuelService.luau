@@ -4,7 +4,7 @@
 -- Fuel logs and carrying:
 --   - During the day, a log appears at each Workspace > FuelSpawns > Spawn part.
 --   - Hold E (or tap) on a log to pick it up. Players carry up to FireConfig.CarryLimit.
---   - Hold E on any FuelChest to deposit what you're carrying.
+--   - Hold E on YOUR base's FuelChest to deposit what you're carrying.
 -- How many logs a player carries is stored on the player as the "CarriedLogs" attribute.
 -- For now, dying drops nothing on the ground. Carried logs are just lost
 -- (dropping them comes with stealing in Phase 5).
@@ -20,6 +20,7 @@ local FuelService = {}
 
 local FireService = nil
 local CycleService = nil
+local BaseService = nil
 
 local spawnStates = {} -- [spawn Part] = { log = Part or nil, readyAt = number }
 local logsFolder = nil
@@ -116,6 +117,9 @@ local function onDeposit(player, chest)
 	end
 
 	local base = chest.Parent
+	if not BaseService:OwnsBase(player, base) then
+		return -- you can only deposit into your own chest
+	end
 	local logsThatFit = math.floor(FireService:GetChestRoom(base) / FireConfig.FuelPerLog)
 	local logs = math.min(carried, logsThatFit)
 	if logs <= 0 then
@@ -140,6 +144,7 @@ end
 function FuelService:Init(services)
 	FireService = services.FireService
 	CycleService = services.CycleService
+	BaseService = services.BaseService
 end
 
 function FuelService:Start()

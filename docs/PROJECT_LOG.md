@@ -7,7 +7,8 @@
 - **Phase 2 (Fire and fuel):** complete, playtested and tuned 2026-11-28
 - **Phase 3 (Crawler):** complete, tested 2026-11-28
 - **Phase 3.5 (Sprint and stamina):** complete, tested 2026-11-28
-- **Next:** Phase 4, player base assignment (plan proposed)
+- **Phase 4 (Base ownership):** code written, waiting on Studio test
+- **Next:** Phase 5, stealing
 
 ## Design decisions (settled)
 
@@ -18,6 +19,7 @@
 5. **Auto-refuel gamepass:** slow, capped drip while you're away from your base during a session. Never works while offline.
 6. **Saving library:** ProfileStore (free, from the Toolbox).
 7. **Workflow:** GitHub is the source of truth, synced into Studio with Rojo. Claude manages the scripts AND the gameplay skeleton (Bases, MonsterSpawns, FuelSpawns, ServerStorage > Monsters folder). Austin's hand-built art goes in Workspace > Map, which Rojo never touches. To move a base or spawn point, change `LAYOUT` in `tools/build_map.py`, run it, and push.
+13. **Bases:** 8 bases in a ring (radius 160) around a shared middle. Server size 8 (set on Creator Hub > Places > Access > Maximum Visitor Count). Players get the lowest free base, spawn there, and can only deposit into their own chest. Leaving holds your base for 60s; rejoin in time and it's untouched. Bases without an owner present don't burn fuel, count nights, or get waves.
 12. **Art:** Claude builds part-based models, map generation, lighting, effects, UI and code animation. Austin can drop a custom model into ServerStorage > Monsters (same name, e.g. `Crawler`) to replace a code-built one.
 8. **Style:** Doors-like. Spooky, never gory.
 9. **Fire feeding:** automatic. The fire pulls from its chest whenever it has room, so the chest acts as the fire's backup tank.
@@ -45,7 +47,7 @@ Bases, MonsterSpawns and FuelSpawns are generated from `tools/build_map.py` into
 | Monsters | Folder | ServerStorage | |
 | Atmosphere | Atmosphere | Lighting | Code controls it during Play |
 | FuelSpawns | Folder | Workspace | |
-| Spawn | Part | Workspace > FuelSpawns | Anchored, CanCollide off, invisible. 6 placed at (-60,0.5,40), (0,0.5,-70), (210,0.5,-40), (150,0.5,70), (75,0.5,60), (75,0.5,-60) |
+| Spawn | Part | Workspace > FuelSpawns | Anchored, CanCollide off, invisible. 14 total: 6 in the middle ring plus 1 between each pair of bases (see tools/build_map.py) |
 
 ## Scripts
 
@@ -73,6 +75,7 @@ Bases, MonsterSpawns and FuelSpawns are generated from `tools/build_map.py` into
 | `src/shared/Config/MovementConfig.luau` | ModuleScript | ReplicatedStorage > Shared > Config > MovementConfig |
 | `src/server/Services/MovementService.luau` | ModuleScript | ServerScriptService > Server > Services > MovementService |
 | `src/client/Controllers/SprintController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > SprintController |
+| `src/server/Services/BaseService.luau` | ModuleScript | ServerScriptService > Server > Services > BaseService |
 
 Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Connect). Never edit these scripts inside Studio, because Rojo overwrites them.
 
@@ -109,6 +112,4 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Release prep: real movement anti-cheat (speed/teleport checks). Server-set WalkSpeed doesn't stop client-side speed hacks.
 - Phase 6: stamina upgrades
 - Pathfinding for monsters once the map has walls and buildings (currently straight-line movement)
-- Respawn at your own base (needs Phase 4 ownership)
 - Phase 5: dropping carried logs on death (currently they're just lost)
-- Phase 4: call `FireService:ResetBaseNight(base)` when a base gets a new owner (for now, BaseNight counts from server start)

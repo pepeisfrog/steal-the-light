@@ -2,7 +2,7 @@
 -- Studio location: StarterPlayer > StarterPlayerScripts > Client > Controllers > FireController
 --
 -- What the player sees for fires and fuel:
---   - a fuel bar floating above every fire (fire % and chest fuel)
+--   - a label and fuel bar floating above every fire (owner, fire % and chest fuel)
 --   - "LOGS 2/5" at the bottom of the screen while carrying logs
 --   - in Studio with Debug on: a faint yellow ring showing the exact safe zone
 -- Visual only. All the numbers come from the server.
@@ -25,14 +25,24 @@ local tracked = {} -- [FirePit] = { fill, label, ring }
 local function buildBar(pit)
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "FuelBar"
-	billboard.Size = UDim2.fromOffset(150, 36)
+	billboard.Size = UDim2.fromOffset(150, 54)
 	billboard.StudsOffset = Vector3.new(0, 5, 0)
 	billboard.MaxDistance = 100
 	billboard.LightInfluence = 0
 	billboard.Adornee = pit
 	billboard.Parent = pit
 
+	local owner = Instance.new("TextLabel")
+	owner.Name = "Owner"
+	owner.Size = UDim2.new(1, 0, 0, 18)
+	owner.BackgroundTransparency = 1
+	owner.Font = Enum.Font.GothamBlack
+	owner.TextSize = 15
+	owner.TextStrokeTransparency = 0.5
+	owner.Parent = billboard
+
 	local label = Instance.new("TextLabel")
+	label.Position = UDim2.new(0, 0, 0, 18)
 	label.Size = UDim2.new(1, 0, 0, 16)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBold
@@ -42,7 +52,7 @@ local function buildBar(pit)
 	label.Parent = billboard
 
 	local back = Instance.new("Frame")
-	back.Position = UDim2.new(0, 0, 0, 20)
+	back.Position = UDim2.new(0, 0, 0, 38)
 	back.Size = UDim2.new(1, 0, 0, 10)
 	back.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
 	back.BorderSizePixel = 0
@@ -54,7 +64,7 @@ local function buildBar(pit)
 	fill.BorderSizePixel = 0
 	fill.Parent = back
 
-	return fill, label, billboard
+	return fill, label, billboard, owner
 end
 
 local function buildRing()
@@ -77,10 +87,11 @@ local function track(pit)
 	if tracked[pit] or not pit:IsA("BasePart") then
 		return
 	end
-	local fill, label, billboard = buildBar(pit)
+	local fill, label, billboard, owner = buildBar(pit)
 	tracked[pit] = {
 		fill = fill,
 		label = label,
+		owner = owner,
 		billboard = billboard,
 		ring = SHOW_RING and buildRing() or nil,
 	}
@@ -109,6 +120,20 @@ local function updateAll()
 		local radius = pit:GetAttribute("Radius") or 0
 		local chest = pit.Parent and pit.Parent:FindFirstChild("FuelChest")
 		local chestFuel = math.floor(chest and chest:GetAttribute("Fuel") or 0)
+
+		-- Whose base is this?
+		local base = pit.Parent
+		local ownerId = base and base:GetAttribute("OwnerUserId")
+		if ownerId == Players.LocalPlayer.UserId then
+			entry.owner.Text = "YOUR BASE"
+			entry.owner.TextColor3 = Color3.fromRGB(140, 255, 160)
+		elseif ownerId then
+			entry.owner.Text = ("%s's Base"):format(base:GetAttribute("OwnerName") or "?")
+			entry.owner.TextColor3 = Color3.fromRGB(255, 230, 200)
+		else
+			entry.owner.Text = "EMPTY"
+			entry.owner.TextColor3 = Color3.fromRGB(150, 150, 160)
+		end
 
 		entry.fill.Size = UDim2.fromScale(math.clamp(fuel / maxFuel, 0, 1), 1)
 		if fuel > 0 then
@@ -164,8 +189,33 @@ local function buildCarryLabel()
 	refresh()
 end
 
+-- Tell the player if the server had no free base for them.
+local function watchNoBase()
+	local player = Players.LocalPlayer
+	local function check()
+		if player:GetAttribute("BaseName") == "" then
+			for _ = 1, 10 do
+				local ok = pcall(function()
+					game:GetService("StarterGui"):SetCore("SendNotification", {
+						Title = "No free base",
+						Text = "This server is full of bases. You can still explore.",
+						Duration = 8,
+					})
+				end)
+				if ok then
+					return
+				end
+				task.wait(1)
+			end
+		end
+	end
+	player:GetAttributeChangedSignal("BaseName"):Connect(check)
+	check()
+end
+
 function FireController:Start()
 	buildCarryLabel()
+	task.spawn(watchNoBase)
 
 	-- Bases can stream in and out as players move around, so watch for fire pits appearing.
 	local bases = workspace:WaitForChild("Bases")

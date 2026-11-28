@@ -6,6 +6,7 @@
 --   - Fires automatically pull fuel from their chest whenever they have room.
 --   - At 0 fuel the fire goes out and the safe zone disappears.
 --
+-- Only bases whose owner is in the server burn fuel or count nights (see BaseService).
 -- Difficulty is per base: each base counts its own nights (BaseNight), and fires
 -- burn faster as that count rises. Late joiners start at night 1, not the server's night.
 --
@@ -32,6 +33,7 @@ local MAX_LIGHT_RANGE = 60 -- Roblox's limit for PointLight range
 local FireService = {}
 
 local CycleService = nil
+local BaseService = nil
 local fires = {} -- list of fire records
 local fireByBase = {} -- [base Model] = fire record
 
@@ -126,7 +128,9 @@ end
 local function tick(dt)
 	local burning = CycleService ~= nil and CycleService:IsNight()
 	for _, fire in fires do
-		if burning and fire.fuel > 0 then
+		-- Only bases whose owner is in the server burn fuel.
+		local active = BaseService == nil or BaseService:IsActive(fire.base)
+		if burning and active and fire.fuel > 0 then
 			fire.fuel = math.max(0, fire.fuel - burnPerSecond(fire.baseNight) * dt)
 		end
 
@@ -162,6 +166,7 @@ end
 
 function FireService:Init(services)
 	CycleService = services.CycleService
+	BaseService = services.BaseService
 end
 
 function FireService:Start()
@@ -179,6 +184,9 @@ function FireService:Start()
 			return
 		end
 		for _, fire in fires do
+			if BaseService and not BaseService:IsActive(fire.base) then
+				continue -- empty or held bases don't count nights
+			end
 			fire.baseNight += 1
 			fire.pit:SetAttribute("BaseNight", fire.baseNight)
 			if GameConfig.Debug then
@@ -269,12 +277,16 @@ function FireService:GetBaseNight(base)
 	return fire and fire.baseNight or 1
 end
 
--- Phase 4 calls this when a base gets a new owner, so they start at the gentle pace.
-function FireService:ResetBaseNight(base)
+-- Fresh start for a base: starting fuel, empty chest, night count back to 1.
+-- BaseService calls this when a base gets a new owner or is freed.
+function FireService:ResetBase(base)
 	local fire = fireByBase[base]
 	if fire then
+		fire.fuel = FireConfig.StartFuel
+		fire.chestFuel = 0
 		fire.baseNight = 1
 		fire.pit:SetAttribute("BaseNight", 1)
+		refresh(fire)
 	end
 end
 
