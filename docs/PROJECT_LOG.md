@@ -3,7 +3,8 @@
 ## Status
 
 - **Phase 0 (Foundation):** complete, tested in Studio 2026-11-27
-- **Next:** Phase 1, the day/night cycle (plan proposed, waiting on approval)
+- **Phase 1 (Day/night cycle):** code written, waiting on Studio test
+- **Next:** Phase 2, fire and fuel
 
 ## Design decisions (settled)
 
@@ -30,6 +31,7 @@
 | MonsterSpawns | Folder | Workspace | |
 | Spawn | Part | Workspace > MonsterSpawns | Anchored, invisible, one or more |
 | Monsters | Folder | ServerStorage | |
+| Atmosphere | Atmosphere | Lighting | Code controls it during Play |
 
 ## Scripts
 
@@ -41,6 +43,10 @@
 | `src/server/Services/MapCheckService.luau` | ModuleScript | ServerScriptService > Server > Services > MapCheckService |
 | `src/server/Services/PlayerService.luau` | ModuleScript | ServerScriptService > Server > Services > PlayerService |
 | `src/client/Main.client.luau` | LocalScript | StarterPlayer > StarterPlayerScripts > Client > Main |
+| `src/shared/Config/CycleConfig.luau` | ModuleScript | ReplicatedStorage > Shared > Config > CycleConfig |
+| `src/server/Services/CycleService.luau` | ModuleScript | ServerScriptService > Server > Services > CycleService |
+| `src/client/Controllers/LightingController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > LightingController |
+| `src/client/Controllers/HudController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > HudController |
 
 Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Connect). Never edit these scripts inside Studio, because Rojo overwrites them.
 
@@ -48,6 +54,9 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 
 - `GameConfig.Version` = 0.0.1
 - `GameConfig.Debug` = true (turn off before release)
+- Cycle (real): Day 240s, Dusk 30s, Night 180s, Dawn 15s
+- Cycle (Studio test): Day 30s, Dusk 10s, Night 30s, Dawn 5s (`CycleConfig.UseStudioDurations`)
+- Lighting looks for each phase: `CycleConfig.Looks`. Code overrides manual Lighting settings during Play.
 
 ## Known bugs
 
@@ -56,4 +65,4 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 ## Outstanding tasks
 
 
-- Plan Phase 1 (day/night cycle) and get approval
+- Test Phase 1 in Studio (single player, 2-player, late join)

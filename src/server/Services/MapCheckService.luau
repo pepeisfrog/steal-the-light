@@ -76,6 +76,11 @@ function MapCheckService:Start()
 		end
 	end
 
+	-- Fog for the day/night cycle
+	if not game:GetService("Lighting"):FindFirstChildOfClass("Atmosphere") then
+		table.insert(problems, "Lighting is missing an Atmosphere object (needed for fog)")
+	end
+
 	-- Monster model storage
 	if not ServerStorage:FindFirstChild("Monsters") then
 		table.insert(problems, "ServerStorage is missing a Folder named 'Monsters'")
