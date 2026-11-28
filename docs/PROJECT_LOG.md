@@ -5,8 +5,8 @@
 - **Phase 0 (Foundation):** complete, tested in Studio 2026-11-27
 - **Phase 1 (Day/night cycle):** complete, tested in Studio 2026-11-27 (single player, multi-client, late join)
 - **Phase 2 (Fire and fuel):** complete, playtested and tuned 2026-11-28
-- **Phase 3 (Crawler):** working in Studio 2026-11-28. Fixing crawlers snagging on the fire pit.
-- **Next:** Phase 4, player base assignment
+- **Phase 3 (Crawler):** complete, tested 2026-11-28
+- **Next:** Phase 3.5, sprint and stamina (proposed), then Phase 4, player base assignment
 
 ## Design decisions (settled)
 
@@ -100,7 +100,7 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 ## Outstanding tasks
 
 
-- Test Phase 3 in Studio
+
 - Pathfinding for monsters once the map has walls and buildings (currently straight-line movement)
 - Respawn at your own base (needs Phase 4 ownership)
 - Phase 5: dropping carried logs on death (currently they're just lost)
