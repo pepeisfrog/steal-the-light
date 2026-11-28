@@ -22,6 +22,29 @@
           "$path": "src/client"
         }
       }
+    },
+    "Workspace": {
+      "$ignoreUnknownInstances": true,
+      "Bases": {
+        "$path": "map/Bases.model.json"
+      },
+      "MonsterSpawns": {
+        "$path": "map/MonsterSpawns.model.json"
+      },
+      "FuelSpawns": {
+        "$path": "map/FuelSpawns.model.json"
+      },
+      "Map": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "ServerStorage": {
+      "$ignoreUnknownInstances": true,
+      "Monsters": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      }
     }
   }
 }

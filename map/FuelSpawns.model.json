@@ -1,0 +1,173 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "Spawn",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          1,
+          2
+        ],
+        "CFrame": [
+          -60,
+          0.5,
+          40,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1
+      }
+    },
+    {
+      "Name": "Spawn",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          1,
+          2
+        ],
+        "CFrame": [
+          0,
+          0.5,
+          -70,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1
+      }
+    },
+    {
+      "Name": "Spawn",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          1,
+          2
+        ],
+        "CFrame": [
+          210,
+          0.5,
+          -40,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1
+      }
+    },
+    {
+      "Name": "Spawn",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          1,
+          2
+        ],
+        "CFrame": [
+          150,
+          0.5,
+          70,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1
+      }
+    },
+    {
+      "Name": "Spawn",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          1,
+          2
+        ],
+        "CFrame": [
+          75,
+          0.5,
+          60,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1
+      }
+    },
+    {
+      "Name": "Spawn",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          1,
+          2
+        ],
+        "CFrame": [
+          75,
+          0.5,
+          -60,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1
+      }
+    }
+  ]
+}

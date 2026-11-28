@@ -15,7 +15,8 @@
 4. **Level-gap rule:** high-rebirth players can't steal much from brand-new players.
 5. **Auto-refuel gamepass:** slow, capped drip while you're away from your base during a session. Never works while offline.
 6. **Saving library:** ProfileStore (free, from the Toolbox).
-7. **Workflow:** scripts pasted into Studio by hand, with GitHub as the source of truth. Rojo is optional later.
+7. **Workflow:** GitHub is the source of truth, synced into Studio with Rojo. Claude manages the scripts AND the gameplay skeleton (Bases, MonsterSpawns, FuelSpawns, ServerStorage > Monsters folder). Austin's hand-built art goes in Workspace > Map, which Rojo never touches. To move a base or spawn point, change `LAYOUT` in `tools/build_map.py`, run it, and push.
+12. **Art:** Claude builds part-based models, map generation, lighting, effects, UI and code animation. Austin can drop a custom model into ServerStorage > Monsters (same name, e.g. `Crawler`) to replace a code-built one.
 8. **Style:** Doors-like. Spooky, never gory.
 9. **Fire feeding:** automatic. The fire pulls from its chest whenever it has room, so the chest acts as the fire's backup tank.
 10. **Difficulty is per base, never per server.** Each base counts its own nights (`BaseNight`), starting at 1 when its owner gets it. Fuel drain, monster count and monster strength all scale off that count, so joining a server late never punishes you. Nights never get longer; the shared clock is the same for everyone.
@@ -25,6 +26,8 @@
     - Fire upgrades (Phase 6): higher tiers hold more fuel and throw a bigger safe zone but burn somewhat faster. Always a net win, so upgrading never feels like a punishment.
 
 ## Studio objects the code expects
+
+Bases, MonsterSpawns and FuelSpawns are generated from `tools/build_map.py` into `map/*.model.json` and synced by Rojo. Don't edit them in Studio.
 
 | Object | Type | Location | Notes |
 |---|---|---|---|

@@ -1,0 +1,253 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "Base_1",
+      "ClassName": "Model",
+      "Children": [
+        {
+          "Name": "Boundary",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              60,
+              10,
+              60
+            ],
+            "CFrame": [
+              0,
+              5.0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "Transparency": 0.8
+          }
+        },
+        {
+          "Name": "FirePit",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              4,
+              1,
+              4
+            ],
+            "CFrame": [
+              0,
+              0.5,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "Transparency": 0.0
+          },
+          "Children": [
+            {
+              "Name": "FireAttachment",
+              "ClassName": "Attachment"
+            }
+          ]
+        },
+        {
+          "Name": "FuelChest",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              3,
+              2,
+              2
+            ],
+            "CFrame": [
+              8,
+              1.0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "Name": "SpawnPoint",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              2,
+              1,
+              2
+            ],
+            "CFrame": [
+              -8,
+              0.5,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "Transparency": 1
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Base_2",
+      "ClassName": "Model",
+      "Children": [
+        {
+          "Name": "Boundary",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              60,
+              10,
+              60
+            ],
+            "CFrame": [
+              150,
+              5.0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "Transparency": 0.8
+          }
+        },
+        {
+          "Name": "FirePit",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              4,
+              1,
+              4
+            ],
+            "CFrame": [
+              150,
+              0.5,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "Transparency": 0.0
+          },
+          "Children": [
+            {
+              "Name": "FireAttachment",
+              "ClassName": "Attachment"
+            }
+          ]
+        },
+        {
+          "Name": "FuelChest",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              3,
+              2,
+              2
+            ],
+            "CFrame": [
+              158,
+              1.0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": true,
+            "Transparency": 0.0
+          }
+        },
+        {
+          "Name": "SpawnPoint",
+          "ClassName": "Part",
+          "Properties": {
+            "Size": [
+              2,
+              1,
+              2
+            ],
+            "CFrame": [
+              142,
+              0.5,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Anchored": true,
+            "CanCollide": false,
+            "Transparency": 1
+          }
+        }
+      ]
+    }
+  ]
+}
