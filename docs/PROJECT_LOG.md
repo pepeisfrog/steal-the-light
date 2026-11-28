@@ -4,8 +4,9 @@
 
 - **Phase 0 (Foundation):** complete, tested in Studio 2026-11-27
 - **Phase 1 (Day/night cycle):** complete, tested in Studio 2026-11-27 (single player, multi-client, late join)
-- **Phase 2 (Fire and fuel):** code written, waiting on Studio test
-- **Next:** Phase 3, first monster (Crawler)
+- **Phase 2 (Fire and fuel):** complete, playtested and tuned 2026-11-28
+- **Phase 3 (Crawler):** code written, waiting on Studio test
+- **Next:** Phase 4, player base assignment
 
 ## Design decisions (settled)
 
@@ -63,6 +64,11 @@ Bases, MonsterSpawns and FuelSpawns are generated from `tools/build_map.py` into
 | `src/server/Services/FireService.luau` | ModuleScript | ServerScriptService > Server > Services > FireService |
 | `src/server/Services/FuelService.luau` | ModuleScript | ServerScriptService > Server > Services > FuelService |
 | `src/client/Controllers/FireController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > FireController |
+| `src/shared/Config/MonsterConfig.luau` | ModuleScript | ReplicatedStorage > Shared > Config > MonsterConfig |
+| `src/server/Services/MonsterService.luau` | ModuleScript | ServerScriptService > Server > Services > MonsterService |
+| `src/server/Monsters/MonsterModels.luau` | ModuleScript | ServerScriptService > Server > Monsters > MonsterModels (code-built models; custom model in ServerStorage > Monsters overrides) |
+| `src/server/Monsters/CrawlerAI.luau` | ModuleScript | ServerScriptService > Server > Monsters > CrawlerAI |
+| `src/client/Controllers/MonsterAnimController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > MonsterAnimController |
 
 Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Connect). Never edit these scripts inside Studio, because Rojo overwrites them.
 
@@ -75,6 +81,7 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Lighting looks for each phase: `CycleConfig.Looks`. Code overrides manual Lighting settings during Play.
 - Fire: max 100 fuel, starts at 60. On a base's first night, a full fire lasts 1.5 nights. Burns 10% faster per base night, capped at 2x. Radius runs from 30 studs (full) down to 6 (almost out).
 - Chest holds 100. 10 fuel per log. Carry limit 5 logs. Logs respawn after 20s during the day. At night, at most 2 logs are out at once, respawning every 40s. Logs glow faintly (8-stud range).
+- Crawler: speed 10 (players 16), 30 HP, 15 damage per hit, 1.2s cooldown, detects players within 60 studs, lurks 3 studs outside light. Wave = 3 + 1 per 2 base nights, max 8 per base. Server cap 40 monsters.
 - Night look brightened 2026-11-28 after playtest feedback (too dark to find logs).
 
 ## Studio tips
@@ -92,6 +99,8 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 ## Outstanding tasks
 
 
-- Test Phase 2 in Studio
+- Test Phase 3 in Studio
+- Pathfinding for monsters once the map has walls and buildings (currently straight-line movement)
+- Respawn at your own base (needs Phase 4 ownership)
 - Phase 5: dropping carried logs on death (currently they're just lost)
 - Phase 4: call `FireService:ResetBaseNight(base)` when a base gets a new owner (for now, BaseNight counts from server start)

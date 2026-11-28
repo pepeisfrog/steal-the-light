@@ -213,16 +213,32 @@ end
 -- Returns the base whose lit safe zone covers this position, or nil.
 -- Uses flat (horizontal) distance from the fire, so jumping doesn't matter.
 function FireService:GetSafeZoneAt(position)
+	return (self:GetSafeZoneInfoAt(position))
+end
+
+-- Like GetSafeZoneAt, but also returns the zone's center and radius
+-- (monsters use this to stop at the edge of the light).
+function FireService:GetSafeZoneInfoAt(position)
 	for _, fire in fires do
 		if fire.fuel > 0 then
 			local offset = position - fire.pit.Position
 			local flatDistance = Vector3.new(offset.X, 0, offset.Z).Magnitude
-			if flatDistance <= radiusFor(fire.fuel) then
-				return fire.base
+			local radius = radiusFor(fire.fuel)
+			if flatDistance <= radius then
+				return fire.base, fire.pit.Position, radius
 			end
 		end
 	end
 	return nil
+end
+
+-- A base's fire position and current safe-zone radius (0 if the fire is out).
+function FireService:GetBaseZone(base)
+	local fire = fireByBase[base]
+	if not fire then
+		return nil, 0
+	end
+	return fire.pit.Position, radiusFor(fire.fuel)
 end
 
 function FireService:GetChestRoom(base)
