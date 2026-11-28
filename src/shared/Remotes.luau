@@ -21,6 +21,7 @@ local WAIT_TIMEOUT = 30
 -- Add new names here as each phase needs them.
 local EVENT_NAMES = {
 	"ClientReady", -- client -> server: "my scripts finished loading"
+	"SprintInput", -- client -> server: true when sprint is held, false when released
 }
 
 local FUNCTION_NAMES = {

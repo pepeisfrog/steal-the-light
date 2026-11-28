@@ -6,7 +6,8 @@
 - **Phase 1 (Day/night cycle):** complete, tested in Studio 2026-11-27 (single player, multi-client, late join)
 - **Phase 2 (Fire and fuel):** complete, playtested and tuned 2026-11-28
 - **Phase 3 (Crawler):** complete, tested 2026-11-28
-- **Next:** Phase 3.5, sprint and stamina (proposed), then Phase 4, player base assignment
+- **Phase 3.5 (Sprint and stamina):** code written, waiting on Studio test
+- **Next:** Phase 4, player base assignment
 
 ## Design decisions (settled)
 
@@ -69,6 +70,9 @@ Bases, MonsterSpawns and FuelSpawns are generated from `tools/build_map.py` into
 | `src/server/Monsters/MonsterModels.luau` | ModuleScript | ServerScriptService > Server > Monsters > MonsterModels (code-built models; custom model in ServerStorage > Monsters overrides) |
 | `src/server/Monsters/CrawlerAI.luau` | ModuleScript | ServerScriptService > Server > Monsters > CrawlerAI |
 | `src/client/Controllers/MonsterAnimController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > MonsterAnimController |
+| `src/shared/Config/MovementConfig.luau` | ModuleScript | ReplicatedStorage > Shared > Config > MovementConfig |
+| `src/server/Services/MovementService.luau` | ModuleScript | ServerScriptService > Server > Services > MovementService |
+| `src/client/Controllers/SprintController.luau` | ModuleScript | StarterPlayerScripts > Client > Controllers > SprintController |
 
 Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Connect). Never edit these scripts inside Studio, because Rojo overwrites them.
 
@@ -82,6 +86,7 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Fire: max 100 fuel, starts at 60. On a base's first night, a full fire lasts 1.5 nights. Burns 10% faster per base night, capped at 2x. Radius runs from 30 studs (full) down to 6 (almost out).
 - Chest holds 100. 10 fuel per log. Carry limit 5 logs. Logs respawn after 20s during the day. At night, at most 2 logs are out at once, respawning every 40s. Logs glow faintly (8-stud range).
 - Crawler: speed 14 (players 16; raised from 10 on 2026-11-28), 30 HP, 15 damage per hit, 1.2s cooldown, detects players within 60 studs, lurks 3 studs outside light. Wave = 3 + 1 per 2 base nights, max 8 per base. Server cap 40 monsters.
+- Movement: walk 16, sprint 24. Stamina 100, drains 20/s (5s sprint), refills 25/s after a 1s pause, can't start a sprint below 20. Each carried log: -1 speed (min 8).
 - Night look brightened 2026-11-28 after playtest feedback (too dark to find logs).
 
 ## Studio tips
@@ -101,6 +106,8 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 
 
 
+- Release prep: real movement anti-cheat (speed/teleport checks). Server-set WalkSpeed doesn't stop client-side speed hacks.
+- Phase 6: stamina upgrades
 - Pathfinding for monsters once the map has walls and buildings (currently straight-line movement)
 - Respawn at your own base (needs Phase 4 ownership)
 - Phase 5: dropping carried logs on death (currently they're just lost)
