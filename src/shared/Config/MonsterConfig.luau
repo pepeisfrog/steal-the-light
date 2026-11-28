@@ -13,7 +13,7 @@ MonsterConfig.MaxMonstersPerServer = 40
 MonsterConfig.AITickSeconds = 0.25
 
 MonsterConfig.Crawler = {
-	WalkSpeed = 10, -- players walk at 16, so you can outrun one
+	WalkSpeed = 14, -- players walk at 16, so you can barely outrun one
 	Health = 30,
 	Damage = 15, -- per hit
 	AttackRange = 4.5, -- studs

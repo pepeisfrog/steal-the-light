@@ -81,7 +81,7 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Lighting looks for each phase: `CycleConfig.Looks`. Code overrides manual Lighting settings during Play.
 - Fire: max 100 fuel, starts at 60. On a base's first night, a full fire lasts 1.5 nights. Burns 10% faster per base night, capped at 2x. Radius runs from 30 studs (full) down to 6 (almost out).
 - Chest holds 100. 10 fuel per log. Carry limit 5 logs. Logs respawn after 20s during the day. At night, at most 2 logs are out at once, respawning every 40s. Logs glow faintly (8-stud range).
-- Crawler: speed 10 (players 16), 30 HP, 15 damage per hit, 1.2s cooldown, detects players within 60 studs, lurks 3 studs outside light. Wave = 3 + 1 per 2 base nights, max 8 per base. Server cap 40 monsters.
+- Crawler: speed 14 (players 16; raised from 10 on 2026-11-28), 30 HP, 15 damage per hit, 1.2s cooldown, detects players within 60 studs, lurks 3 studs outside light. Wave = 3 + 1 per 2 base nights, max 8 per base. Server cap 40 monsters.
 - Night look brightened 2026-11-28 after playtest feedback (too dark to find logs).
 
 ## Studio tips
