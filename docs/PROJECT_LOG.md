@@ -3,8 +3,8 @@
 ## Status
 
 - **Phase 0 (Foundation):** complete, tested in Studio 2026-11-27
-- **Phase 1 (Day/night cycle):** code written, waiting on Studio test
-- **Next:** Phase 2, fire and fuel
+- **Phase 1 (Day/night cycle):** complete, tested in Studio 2026-11-27 (single player, multi-client, late join)
+- **Next:** Phase 2, fire and fuel (plan proposed, waiting on approval)
 
 ## Design decisions (settled)
 
@@ -58,6 +58,10 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 - Cycle (Studio test): Day 30s, Dusk 10s, Night 30s, Dawn 5s (`CycleConfig.UseStudioDurations`)
 - Lighting looks for each phase: `CycleConfig.Looks`. Code overrides manual Lighting settings during Play.
 
+## Studio tips
+
+- Multi-player testing (new Studio UI): Play dropdown > Server & Clients. The player window can take 10-20 seconds to appear. Use Add Player from the server window to add more.
+
 ## Known bugs
 
 - Fixed: Git doesn't store empty folders, so Rojo never created `Client > Controllers`, and client Main waited for it forever. Main now treats a missing Controllers (or Services) folder as empty.
@@ -65,4 +69,4 @@ Code syncs into Studio with Rojo (`.\rojo.exe serve`, then Plugins > Rojo > Conn
 ## Outstanding tasks
 
 
-- Test Phase 1 in Studio (single player, 2-player, late join)
+- Plan Phase 2 (fire and fuel) and get approval
